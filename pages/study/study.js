@@ -164,36 +164,53 @@ Page({
             url: '/pages/test/test'
         })
     },
-    // 导出词库
-    exportWords() {
-        const list = app.globalData.reviewWordList || []
-        if (list.length === 0) {
-          wx.showToast({ title: "暂无单词可导出", icon: "none" })
-          return
-        }
-    
-        let text = ""
-        list.forEach(item => {
-          text += `${item.japanese} ${item.chinese} [${item.level}]\n`
-        })
-    
-        wx.showModal({
-          title: `导出 ${list.length} 个单词`,
-          content: text,
-          confirmText: "复制",
-          cancelText: "关闭",
-          success(res) {
-            if (res.confirm) {
-              wx.setClipboardData({
-                data: text,
-                success() {
-                  wx.showToast({ title: "复制成功" })
-                }
-              })
-            }
-          }
-        })
-      },
+    // 导出词库（格式和导入完全一致）
+exportWords() {
+    const { curLevel, showStar, showWrong } = this.data;
+    const allWords = app.globalData.wordList || [];
+  
+    // 筛选逻辑（和词库页面保持一致）
+    const exportList = allWords.filter(item => {
+      let match = true;
+      if (curLevel !== "全部" && item.level !== curLevel) match = false;
+      if (showStar && !item.star) match = false;
+      if (showWrong && !item.isWrong) match = false;
+      return match;
+    });
+  
+    if (exportList.length === 0) {
+      wx.showToast({ title: "暂无单词可导出", icon: "none" });
+      return;
+    }
+  
+    // ✅ 导出格式：完全和导入一致
+    let text = "";
+    exportList.forEach(item => {
+      const { japanese, kanji, pos, chinese, level } = item;
+      let line = japanese;
+  
+      // 有汉字就加（）
+      if (kanji) line += `（${kanji}）`;
+  
+      // 有词性就加[]
+      if (pos) line += ` [${pos}]`;
+  
+      // 释义 + 等级
+      line += ` ${chinese} ${level}\n`;
+      text += line;
+    });
+  
+    // 复制到剪贴板
+    wx.setClipboardData({
+      data: text,
+      success: () => {
+        wx.showToast({
+          title: `已导出 ${exportList.length} 个`,
+          icon: "success"
+        });
+      }
+    });
+  },
       // 批量删除：只删除当前筛选出来的单词（等级+收藏+错题）
 batchDeleteByFilter() {
     const { curLevel, showStar, showWrong } = this.data;

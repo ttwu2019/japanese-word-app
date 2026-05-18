@@ -20,7 +20,7 @@ page {
     background: #fff;
     border-radius: 12rpx;
     padding: 20rpx;
-    font-size: 28rpx;
+    font-size: 24rpx;
     line-height: 1.5;
   }
   .btn-group {
@@ -41,4 +41,21 @@ page {
   .btn-confirm {
     background: #42b983;
     color: #fff;
+  }
+  .line-mark {
+    width: 6rpx;
+    height: 32rpx;
+    background: #7D9D9C;
+    border-radius: 3rpx;
+    margin-right: 16rpx;
+  }
+  .title-text {
+    font-size: 34rpx;
+    font-weight: 600;
+    color: #333;
+  }
+  .title-bar {
+    display: flex;
+    align-items: center;
+    margin: 10rpx 0 20rpx;
   }

@@ -1,19 +1,15 @@
 <view class="container">
-  <view class="title">文本导入</view>
-  <view class="tip">单词、词性、翻译、等级以空格隔开。</view>
-  <view class="tip">格式示例：せいきゅう（性急） [名・形2] 性急 N1</view>
+    <view class="title-bar">
+    <view class="line-mark"></view>
+    <view class="title-text">文本导入</view>
+    </view>
+    <view class="tip">单词、词性、翻译、等级以空格隔开。</view>
 
-  <!-- 大输入框 -->
-  <textarea 
-    class="input-area" 
-    placeholder="请粘贴你的单词文本..."
-    bindinput="onInput"
-    value="{{content}}"
-    auto-height
-  ></textarea>
+    <!-- 大输入框 -->
+    <textarea class="input-area" placeholder="格式示例：せいきゅう（性急） [名・形2] 性急 N1" bindinput="onInput" value="{{content}}" auto-height></textarea>
 
-  <view class="btn-group">
-    <button class="btn-cancel" bindtap="goBack">取消</button>
-    <button class="btn-confirm" bindtap="doImport">导入</button>
-  </view>
+    <view class="btn-group">
+        <button class="btn-cancel" bindtap="goBack">取消</button>
+        <button class="btn-confirm" bindtap="doImport">导入</button>
+    </view>
 </view>

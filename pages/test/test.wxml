@@ -1,0 +1,24 @@
+<view class="container">
+  <view class="title-bar">
+    <text>选择题自测</text>
+    <text class="count">{{nowIdx+1}} / {{totalNum}}</text>
+  </view>
+
+  <view class="q-card">
+    <view class="q-jp">{{question}}</view>
+  </view>
+
+  <view class="options">
+    <view 
+      wx:for="{{options}}" 
+      wx:key="index"
+      class="option {{isShowAnswer ? (rightIdx === index ? 'right-opt' : (selectedIdx === index ? 'wrong-opt' : '')) : (selectedIdx === index ? 'active' : '')}}"
+      bindtap="chooseOpt"
+      data-index="{{index}}"
+    >
+      {{item}}
+    </view>
+  </view>
+
+  <button class="sub-btn" bindtap="submitAns" disabled="{{isShowAnswer}}">提交答案</button>
+</view>

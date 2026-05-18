@@ -1,0 +1,20 @@
+<view class="container">
+  <view class="card">
+    <view class="logo">📚 日语单词本</view>
+    <view class="desc">简单好用的日语单词学习小程序</view>
+  </view>
+
+  <view class="item">
+    <text>版本</text>
+    <text>v1.0</text>
+  </view>
+  
+  <view class="item">
+    <text>备案号</text>
+    <text class="beian">沪ICP备2026020687号</text>
+  </view>
+
+  <view class="copyright">
+    © 2026 日语新学 版权所有
+  </view>
+</view>

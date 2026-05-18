@@ -1,0 +1,44 @@
+page {
+    background: #f5f7fa;
+  }
+  .container {
+    padding: 30rpx;
+  }
+  .title {
+    font-size: 32rpx;
+    font-weight: 500;
+    margin-bottom: 10rpx;
+  }
+  .tip {
+    font-size: 24rpx;
+    color: #666;
+    margin-bottom: 20rpx;
+  }
+  .input-area {
+    width: 100%;
+    min-height: 400rpx; /* 默认高度，会随内容自动增高 */
+    background: #fff;
+    border-radius: 12rpx;
+    padding: 20rpx;
+    font-size: 28rpx;
+    line-height: 1.5;
+  }
+  .btn-group {
+    display: flex;
+    gap: 20rpx;
+    margin-top: 30rpx;
+  }
+  .btn-cancel, .btn-confirm {
+    flex: 1;
+    padding: 24rpx;
+    border-radius: 12rpx;
+    font-size: 28rpx;
+  }
+  .btn-cancel {
+    background: #eee;
+    color: #333;
+  }
+  .btn-confirm {
+    background: #42b983;
+    color: #fff;
+  }

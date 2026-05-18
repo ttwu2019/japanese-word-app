@@ -1,0 +1,70 @@
+<view class="page-container">
+    <!-- 固定置顶：筛选栏 -->
+    <view class="filter-row fix-filter">
+        <!-- 等级下拉框 -->
+        <picker mode="selector" range="{{levelList}}" value="{{curLevelIndex}}" bindchange="onLevelChange">
+            <view class="picker-box">
+                <text>等级：{{curLevel}}</text>
+                <text class="arrow">▼</text>
+            </view>
+        </picker>
+
+        <!-- 收藏 + 错题 按钮 -->
+        <view class="tag-btns">
+            <view class="tag-btn {{showStar ? 'active' : ''}}" bindtap="toggleStarFilter">
+                ⭐ 收藏
+            </view>
+            <view class="tag-btn {{showWrong ? 'active' : ''}}" bindtap="toggleWrongFilter">
+                ❌ 错题
+            </view>
+        </view>
+    </view>
+
+    <!-- 美化版 词库标题 -->
+    <!-- 可滚动：单词列表 + 分页 -->
+
+    <view class="title-bar fix-title">
+        <view class="line-mark"></view>
+        <view class="title-text">我的词库</view>
+        <view class="title-count">(第 {{currentPage}} 页 / 共 {{totalFilterCount}} 个)</view>
+    </view>
+
+    <!-- 美化版 单词列表：只有有单词时才会渲染 -->
+    <scroll-view class="word-scroll" scroll-y>
+        <view wx:for="{{showList}}" wx:key="index" class="word-card">
+            <view class="word-top">
+                <view>
+                    <text class="jp-word">{{item.japanese}}</text>
+                    <text class="kanji" wx:if="{{item.kanji}}">（{{item.kanji}}）</text>
+                </view>
+                <view class="tag-group">
+                    <text class="tag level-tag">{{item.level}}</text>
+                    <text class="tag pos-tag" wx:if="{{item.pos}}">[{{item.pos}}]</text>
+                    <text class="tag star-tag" wx:if="{{item.star}}">收藏</text>
+                    <text class="tag wrong-tag" wx:if="{{item.isWrong}}">错题</text>
+                </view>
+            </view>
+
+            <view class="cn-mean">{{item.chinese}}</view>
+
+            <view class="action-row">
+                <view class="left-action">
+                    <text bindtap="playAudio" data-word="{{item.japanese}}">🔊 发音</text>
+                    <text bindtap="toggleStar" data-index="{{index}}" data-id="{{item.japanese}}">⭐ 收藏</text>
+                </view>
+                <text class="del-btn" bindtap="deleteWord" data-index="{{index}}" data-id="{{item.japanese}}">删除</text>
+            </view>
+        </view>
+
+        <!-- 空状态提示：没有单词时才显示 -->
+        <view wx:if="{{showList.length === 0}}" class="empty-tip">
+            暂无单词，快去添加吧～
+        </view>
+        <!-- 分页栏 -->
+        <view class="page-bar" wx:if="{{totalPage > 1}}">
+            <view class="page-btn {{currentPage===1?'disabled':''}}" bindtap="prevPage">上一页</view>
+            <view class="page-info">{{currentPage}} / {{totalPage}}</view>
+            <view class="page-btn {{currentPage===totalPage?'disabled':''}}" bindtap="nextPage">下一页</view>
+        </view>
+    </scroll-view>
+</view>

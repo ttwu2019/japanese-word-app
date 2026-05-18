@@ -1,0 +1,18 @@
+<view class="container">
+  <view class="card">
+    <view class="label">日语单词/句子</view>
+    <input class="input" placeholder="例：こんにちは" bindinput="inputJapanese" />
+
+    <view class="label" style="margin-top:30rpx;">中文释义</view>
+    <input class="input" placeholder="例：你好" bindinput="inputChinese" />
+
+    <view class="label" style="margin-top:30rpx;">单词等级</view>
+    <picker range="{{levelList}}" bindchange="selectLevel">
+      <view class="input">{{levelName}}</view>
+    </picker>
+
+    <view class="btn btn-primary" style="margin-top:40rpx;" bindtap="saveWord">
+      保存到词库
+    </view>
+  </view>
+</view>

@@ -1,0 +1,17 @@
+<view class="container">
+  <view class="btn btn-primary" bindtap="goReviewWrong" style="margin-bottom:40rpx;">🔄 复习错题</view>
+  <view class="section-title" style="font-size:34rpx;font-weight:600;margin:20rpx 0 30rpx;">❌ 我的错题 ({{wrongList.length}}个)</view>
+  
+  <view wx:for="{{wrongList}}" wx:key="index" class="card">
+    <view style="font-size:38rpx;font-weight:600;margin-bottom:16rpx;">{{item.japanese}}</view>
+    <view style="color:#666;font-size:30rpx;margin-bottom:20rpx;">{{item.chinese}}</view>
+    <view style="display:flex;justify-content:space-between;align-items:center;">
+      <text class="tag tag-level">{{item.level}}</text>
+      <text style="color:#7D9D9C;font-size:26rpx;" bindtap="clearWrong" data-index="{{index}}">清除错题</text>
+    </view>
+  </view>
+
+  <view wx:if="{{wrongList.length === 0}}" style="text-align:center;color:#999;margin-top:150rpx;font-size:30rpx;">
+    暂无错题，继续加油～
+  </view>
+</view>

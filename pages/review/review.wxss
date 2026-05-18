@@ -1,0 +1,72 @@
+.container{
+    padding: 30rpx;
+    background: #f7f8fa;
+    min-height: 100vh;
+  }
+  .card{
+    background: #fff;
+    border-radius: 24rpx;
+    padding: 70rpx 40rpx;
+    text-align: center;
+    margin-bottom: 30rpx;
+    box-shadow: 0 6rpx 20rpx rgba(0,0,0,0.05);
+  }
+  .jp{
+    font-size: 52rpx;
+    font-weight: bold;
+    margin-bottom: 10rpx;
+  }
+  .kanji{
+    font-size: 32rpx;
+    color: #666;
+    margin-bottom: 10rpx;
+  }
+  .pos{
+    font-size: 24rpx;
+    color: #999;
+    margin-bottom: 30rpx;
+  }
+  .cn{
+    font-size: 36rpx;
+    color: #42b983;
+    margin-top: 20rpx;
+  }
+  .tip{
+    font-size: 26rpx;
+    color: #ccc;
+    margin-top: 20rpx;
+  }
+  .progress{
+    text-align: center;
+    font-size: 26rpx;
+    color: #999;
+    margin-bottom: 30rpx;
+  }
+  .btns{
+    display: flex;
+    gap: 20rpx;
+    margin-bottom: 20rpx;
+  }
+  .btn{
+    flex: 1;
+    text-align: center;
+    padding: 24rpx;
+    border-radius: 16rpx;
+    font-size: 28rpx;
+  }
+  .btn-prev{
+    background: #eef;
+    color: #666;
+  }
+  .btn-next{
+    background: #42b983;
+    color: #fff;
+  }
+  .btn-wrong{
+    background: #ffeaea;
+    color: #ff4444;
+  }
+  .btn-star{
+    background: #fff4e1;
+    color: #ff9900;
+  }

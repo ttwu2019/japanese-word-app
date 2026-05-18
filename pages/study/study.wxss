@@ -1,0 +1,157 @@
+page{
+    background: #f5f7fa;
+  }
+  .container{
+    padding: 18rpx;
+  }
+  .page-title{
+    font-size: 34rpx;
+    font-weight: 600;
+    color: #333;
+  }
+  .big-btn{
+    background: #fff;
+    border-radius: 16rpx;
+    text-align: center;
+    padding: 30rpx;
+    margin-bottom: 20rpx;
+    font-size: 30rpx;
+    margin: 20rpx 0;
+  }
+  .split-line{
+    height: 1rpx;
+    background: #eee;
+    margin: 40rpx 0;
+  }
+  .func-row{
+    display: flex;
+    gap: 20rpx;
+    margin: 20rpx 0;
+  }
+  .func-item{
+    flex:1;
+    background: #fff;
+    border-radius: 16rpx;
+    text-align: center;
+    padding: 30rpx 10rpx;
+  }
+  .icon{
+    font-size: 36rpx;
+    margin-bottom: 10rpx;
+  }
+  .name{
+    font-size: 26rpx;
+    color: #666;
+  }
+  /* 筛选行 */
+  .filter-row{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:30rpx;
+  }
+/* 下拉框样式 */
+/* 下拉框样式 */
+.picker-box {
+    display: flex;
+    align-items: center;
+    gap: 20rpx;
+    font-size: 28rpx;
+    color: #333;
+    padding: 10rpx 16rpx;
+    background: #f5f7fa;
+    border-radius: 12rpx;
+  }
+  .arrow {
+    font-size: 22rpx;
+    color: #999;
+  }
+  .tag-btns{
+    display:flex;
+    gap:16rpx;
+  }
+  .tag-btn{
+    background:#fff;
+    padding:16rpx 24rpx;
+    border-radius:40rpx;
+    font-size:26rpx;
+  }
+  .tag-btn.active{
+    background:#42b983;
+    color:#fff;
+  }
+  .line-mark {
+    width: 6rpx;
+    height: 32rpx;
+    background: #7D9D9C;
+    border-radius: 3rpx;
+    margin-right: 16rpx;
+  }
+  .title-bar {
+    display: flex;
+    align-items: center;
+    margin: 40rpx 0 20rpx;
+  }
+  /* 统一筛选栏样式 */
+.filter-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30rpx;
+  }
+  .picker-box {
+    background: #fff;
+    padding: 16rpx 24rpx;
+    border-radius: 12rpx;
+    font-size: 28rpx;
+    color: #333;
+    border: 1rpx solid #eee;
+  }
+  .tag-btns {
+    display: flex;
+    gap: 16rpx;
+  }
+  .tag-btn {
+    padding: 12rpx 20rpx;
+    border-radius: 20rpx;
+    font-size: 26rpx;
+    background: #fff;
+    color: #666;
+    border: 1rpx solid #eee;
+  }
+  .tag-btn.active {
+    background: #42b983;
+    color: #fff;
+    border-color: #42b983;
+  }
+/* 词库管理按钮组 */
+.btn-group {
+    display: flex;
+    justify-content: space-between;
+    gap: 20rpx;
+    margin-top: 20rpx;
+  }
+  
+  .manage-btn {
+    flex: 1;
+    background: #fff;
+    border-radius: 16rpx;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 30rpx 0;
+  }
+  
+  .btn-icon {
+    font-size: 50rpx;
+    margin-bottom: 10rpx;
+  }
+  
+  .btn-text {
+    font-size: 28rpx;
+    color: #666;
+  }
+  
+  .del-text {
+    color: #ff4757; /* 批量删除用红色警示 */
+  }

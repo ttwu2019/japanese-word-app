@@ -1,0 +1,57 @@
+<view class="container">
+    <!-- 筛选区域：下拉等级 + 收藏/错题按钮 -->
+    <view class="filter-row">
+        <!-- 等级下拉框 -->
+        <picker mode="selector" range="{{levelList}}" value="{{curLevelIndex}}" bindchange="onLevelChange">
+            <view class="picker-box">
+                <text>等级：{{curLevel}}</text>
+                <text class="arrow">▼</text>
+            </view>
+        </picker>
+
+        <!-- 收藏 + 错题 按钮 -->
+        <view class="tag-btns">
+            <view class="tag-btn {{showStar ? 'active' : ''}}" bindtap="toggleStarFilter">
+                ⭐ 收藏
+            </view>
+            <view class="tag-btn {{showWrong ? 'active' : ''}}" bindtap="toggleWrongFilter">
+                ❌ 错题
+            </view>
+        </view>
+    </view>
+    <view class="title-bar">
+        <view class="line-mark"></view>
+        <view class="page-title">学习功能</view>
+    </view>
+
+    <view class="func-btn-wrap">
+        <view class="big-btn" bindtap="goAdd">➕ 添加新词</view>
+        <view class="big-btn" bindtap="goReview">📖 开始复习</view>
+        <view class="big-btn" bindtap="goTest">📝 选择题自测</view>
+    </view>
+
+
+    <view class="split-line"></view>
+    <view class="title-bar">
+        <view class="line-mark"></view>
+        <view class="page-title">词库管理</view>
+    </view>
+
+    <!-- 词库管理 -->
+    <view class="section">
+        <view class="btn-group">
+            <view class="manage-btn" bindtap="exportWords">
+                <text class="btn-icon">📤</text>
+                <text class="btn-text">导出词库</text>
+            </view>
+            <view class="manage-btn" bindtap="importWords">
+                <text class="btn-icon">📝</text>
+                <text class="btn-text">文本导入</text>
+            </view>
+            <view class="manage-btn" bindtap="batchDeleteByFilter">
+                <text class="btn-icon">🗑️</text>
+                <text class="btn-text del-text">批量删除</text>
+            </view>
+        </view>
+    </view>
+</view>

@@ -1,0 +1,11 @@
+.label {
+    font-size: 28rpx;
+    color: #333;
+    margin-bottom: 12rpx;
+  }
+  .input {
+    border: 2rpx solid #eee;
+    border-radius: 8rpx;
+    padding: 20rpx;
+    font-size: 30rpx;
+  }

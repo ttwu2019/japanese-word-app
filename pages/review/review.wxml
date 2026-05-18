@@ -1,0 +1,25 @@
+<view class="container">
+  <view class="card" bindtap="showMean">
+    <view class="jp">{{currentWord.japanese}}</view>
+    <view class="kanji" wx:if="{{currentWord.kanji}}">{{currentWord.kanji}}</view>
+    <view class="pos" wx:if="{{currentWord.pos}}">[{{currentWord.pos}}]</view>
+    <view class="cn" wx-if="{{showMean}}">{{currentWord.chinese}}</view>
+    <view class="tip" wx-else>点击查看释义</view>
+  </view>
+
+  <view class="progress">第 {{index+1}} 个 / 共 {{total}} 个</view>
+
+  <view class="btns">
+    <view bindtap="prevWord" class="btn btn-prev">上一个</view>
+    <view bindtap="nextWord" class="btn btn-next">下一个</view>
+  </view>
+
+  <view class="btns">
+    <view bindtap="toggleWrong" class="btn btn-wrong">
+      {{currentWord.isWrong ? '已标记错题' : '标记错题'}}
+    </view>
+    <view bindtap="toggleStar" class="btn btn-star">
+      {{currentWord.star ? '已收藏' : '加入收藏'}}
+    </view>
+  </view>
+</view>
